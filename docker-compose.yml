@@ -1,0 +1,24 @@
+services:
+  exercicio4:
+    container_name: exercicio4
+    network_mode: "host"
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    depends_on:
+      - banco
+    ports:
+      - 8080:8080
+
+  banco:
+    container_name: banco
+    image: mysql:8.0-debian
+    environment:
+      - MYSQL_DATABASE=exercicio4  
+      - MYSQL_USER=test
+      - MYSQL_PASSWORD=123456
+      - MYSQL_ROOT_PASSWORD=123456
+      - MYSQL_ROOT_HOST="%"
+      - MYSQL_AUTHENTICATION_PLUGIN=mysql_native_password
+    ports:
+      - 3306:3306
